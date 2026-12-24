@@ -1,0 +1,7 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Agenda, AD Barber</title>
+<link rel="stylesheet" href="estilo.css"><script src="comun.js" defer></script><script src="agenda.js" defer></script></head><body><main class="simple"><a href="/">AD Barber</a><h1>Agenda</h1>
+<p class="error" id="error" role="alert"></p>
+<form id="entrar" class="ficha" hidden><label class="campo">Contraseña<input type="password" name="clave" autocomplete="current-password" required></label><button class="boton">Entrar</button></form>
+<div id="panel" hidden><div id="citas"></div>
+<h2>Bloquear horas</h2><form id="bloquear" class="ficha"><div class="fila"><label class="campo">Día<input type="date" name="fecha" required></label><label class="campo">Desde<input type="time" name="desde" value="00:00" required></label><label class="campo">Hasta<input type="time" name="hasta" value="23:59" required></label></div><button class="boton">Bloquear horas</button></form><div id="bloqueos"></div>
+<div class="acciones"><button class="boton liso" id="salir">Salir</button></div></div></main></body></html>

@@ -1,0 +1,19 @@
+# Render lee este archivo y lo deja todo configurado (New > Blueprint).
+services:
+  - type: web
+    name: ad-barber
+    runtime: node
+    region: frankfurt
+    plan: starter # el disco que guarda las citas necesita un plan de pago
+    buildCommand: npm test
+    startCommand: node server.js
+    healthCheckPath: /api/config
+    disk: { name: citas, mountPath: /var/data, sizeGB: 1 }
+    envVars:
+      - { key: NODE_VERSION, value: 22.24.0 }
+      - { key: DATOS, value: /var/data }
+      - { key: DETRAS_DE_PROXY, value: "1" }
+      - { key: CABECERA_IP, value: cf-connecting-ip } # la IP real de cada visitante
+      - { key: ADMIN_PASSWORD, generateValue: true }
+      - { key: RESPONSABLE_NOMBRE, sync: false }
+      - { key: RESPONSABLE_CORREO, sync: false }

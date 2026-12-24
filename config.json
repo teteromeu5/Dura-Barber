@@ -1,0 +1,92 @@
+{
+  "modo_prueba": false,
+  "poblacion": "Deltebre",
+  "direccion": "",
+  "zona_horaria": "Europe/Madrid",
+  "antelacion_minima_horas": 3,
+  "dias_visibles": 28,
+  "cada_minutos": 30,
+  "borrar_datos_tras_dias": 90,
+  "horario": {
+    "lunes": [
+      [
+        "15:00",
+        "22:00"
+      ]
+    ],
+    "martes": [
+      [
+        "15:00",
+        "22:00"
+      ]
+    ],
+    "miercoles": [
+      [
+        "15:00",
+        "22:00"
+      ]
+    ],
+    "jueves": [
+      [
+        "15:00",
+        "22:00"
+      ]
+    ],
+    "viernes": [
+      [
+        "15:00",
+        "22:00"
+      ]
+    ],
+    "sabado": [
+      [
+        "10:00",
+        "14:00"
+      ],
+      [
+        "16:00",
+        "22:00"
+      ]
+    ],
+    "domingo": [
+      [
+        "10:00",
+        "14:00"
+      ],
+      [
+        "16:00",
+        "22:00"
+      ]
+    ]
+  },
+  "servicios": [
+    {
+      "id": "normal",
+      "nombre": "Corte normal",
+      "detalle": "A máquina, a tijera o con degradado",
+      "minutos": 30,
+      "precio": 12
+    },
+    {
+      "id": "cejas",
+      "nombre": "Corte + cejas",
+      "detalle": "El corte y las cejas perfiladas",
+      "minutos": 30,
+      "precio": 15
+    },
+    {
+      "id": "barba",
+      "nombre": "Corte + barba",
+      "detalle": "El corte y la barba arreglada",
+      "minutos": 30,
+      "precio": 18
+    },
+    {
+      "id": "vip",
+      "nombre": "Corte VIP",
+      "detalle": "Toalla caliente, cuidado facial, navaja, corte y peinado",
+      "minutos": 60,
+      "precio": 20
+    }
+  ]
+}

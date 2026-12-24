@@ -1,0 +1,50 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b0a09">
+<title>AD Barber, Aleix Dura. Barbero en Deltebre</title>
+<meta name="description" content="Corte 12 €, con cejas 15 €, con barba 18 € y corte VIP 20 €. Reserva tu cita con Aleix Dura en Deltebre.">
+<link rel="stylesheet" href="estilo.css"><script src="comun.js" defer></script><script src="movimiento.js" defer></script><script src="web.js" defer></script></head><body>
+<header class="barra" id="barra"><a class="marca" href="#inicio" aria-label="AD Barber, inicio"><img src="logo-blanco.svg" alt="" width="1330" height="800"></a>
+ <nav aria-label="Secciones"><a href="#precios">Precios</a><a href="#vip">Corte VIP</a><a href="#cortes">Cortes</a><a href="#local">El local</a></nav>
+ <a class="boton" href="#reservar">Reservar<span id="proxima"></span></a></header>
+<i class="avance" id="avance" aria-hidden="true"></i><p class="prueba" id="prueba" hidden>Versión de prueba.</p>
+<main>
+<section class="portada" id="inicio"><div class="escena">
+ <h1><img src="logo-blanco.svg" alt="AD Barber, Aleix Dura" width="1330" height="800"></h1>
+ <canvas id="navaja" aria-hidden="true"></canvas>
+ <div class="pie-portada"><p>Barbero en Deltebre.<br>Degradado, tijera y navaja.</p><p id="hueco"></p></div>
+ <div class="destello" id="destello"></div></div></section>
+
+<section class="claro" id="precios"><div class="ancho precios"><h2>Lo que hago y lo que tarda</h2>
+ <ul class="lista" id="lista"></ul>
+ <figure class="muestra"><img id="muestra" src="corte-4.webp" alt="" width="800" height="1000"><figcaption id="pie"></figcaption></figure></div></section>
+
+<section class="vip" id="vip"><div class="vip-fija"><div class="vip-foto"><img src="corte-1.webp" alt="Degradado bajo con la parte de arriba texturizada" width="800" height="1000" loading="lazy"><img id="color" src="corte-1.webp" alt="" width="800" height="1000" loading="lazy"><i id="filo"></i></div>
+ <div class="vip-texto"><h2>Sesenta minutos</h2><p class="vip-precio">Corte VIP, 20 €</p>
+ <div class="regla" aria-hidden="true"><i id="regla"></i></div>
+ <ol id="pasos"><li><h3>Algo de beber</h3><p>Llegas, te sientas y tomas algo antes de empezar.</p></li><li><h3>Toalla caliente</h3><p>Sobre la cara, con el sillón reclinado.</p></li><li><h3>Cara y navaja</h3><p>Tira negra para la nariz y perfilado a navaja.</p></li><li><h3>El corte</h3><p>Máquina y tijera, con los contornos y las cejas.</p></li><li><h3>Peinado</h3><p>Producto, forma y último repaso.</p></li></ol></div></div></section>
+
+<section class="galeria" id="cortes"><div class="galeria-fija"><div class="ancho"><h2>Cortes de Aleix</h2></div>
+ <ul class="tarjetas" id="pista">
+  <li><div class="giro"><img src="corte-4.webp" alt="Corte texturizado con una línea de peso muy marcada sobre el degradado" width="800" height="1000" loading="lazy"><h3>Línea de peso</h3></div></li>
+  <li><div class="giro"><img src="corte-5.webp" alt="Mullet con volumen y degradado alrededor de la oreja" width="800" height="1000" loading="lazy"><h3>Mullet</h3></div></li>
+  <li><div class="giro"><img src="corte-3.webp" alt="Pelo peinado hacia atrás con la patilla degradada" width="800" height="1000" loading="lazy"><h3>Hacia atrás</h3></div></li>
+  <li><div class="giro"><img src="corte-2.webp" alt="Degradado en arco alrededor de la oreja" width="800" height="1000" loading="lazy"><h3>Burst fade</h3></div></li>
+  <li><div class="giro"><img src="corte-1.webp" alt="Parte de arriba texturizada con degradado bajo" width="800" height="1000" loading="lazy"><h3>Degradado bajo</h3></div></li></ul></div></section>
+<section class="claro mas"><div class="ancho"><p class="videos">En vídeo: <a href="https://www.instagram.com/reel/DhOSH8gTbCY/">burst fade</a>, <a href="https://www.instagram.com/reel/DhEDYs1TbZD/">modern mullet</a>, <a href="https://www.instagram.com/reel/DezA5STIYLA/">solo tijera</a>, <a href="https://www.instagram.com/reel/DfnWTZ9IkXC/">buzz cut</a>, <a href="https://www.instagram.com/reel/Ddmnh3to8Ro/">afro</a> y <a href="https://www.instagram.com/reel/DfxNBxPIOu-/">color blanco</a>.</p></div></section>
+
+<section class="reservar" id="reservar"><div class="ancho reserva"><div class="arco"><canvas id="maquina" aria-hidden="true"></canvas></div>
+ <form id="form" novalidate><h2>Pide hora</h2><noscript><p>Activa JavaScript para reservar, o escribe a @aleixdura en Instagram.</p></noscript>
+  <fieldset><legend>Servicio</legend><div class="opciones" id="servicios"></div></fieldset>
+  <fieldset id="fdias"><legend>Día</legend><div class="dias" id="dias"></div></fieldset>
+  <fieldset id="fhoras" hidden><legend>Hora</legend><div class="horas" id="horas"></div></fieldset>
+  <div class="dos"><label class="campo">Nombre<input name="nombre" autocomplete="name" maxlength="60" required></label><label class="campo">Teléfono<input name="telefono" type="tel" autocomplete="tel" maxlength="20" required></label></div>
+  <label class="campo">Nota (opcional)<textarea name="nota" rows="2" maxlength="300"></textarea></label>
+  <label class="casilla"><input type="checkbox" name="acepta" required><span>Tengo 14 años o más, o reserva mi madre, padre o tutor. Acepto que se usen estos datos para gestionar la cita, según la <a href="/privacidad" target="_blank">página de privacidad</a>. Se borran <span id="borrar">90</span> días después.</span></label>
+  <p class="resumen" id="resumen" aria-live="polite">Elige servicio, día y hora.</p>
+  <button class="boton grande" id="enviar">Reservar cita</button><p class="error" id="error" role="alert"></p></form></div></section>
+
+<section class="claro" id="local"><div class="ancho local"><img src="local.webp" alt="Interior del local: el logo en la pared gris, listones de madera y una planta" width="936" height="1027" loading="lazy">
+ <div><h2>Deltebre</h2><p>La dirección te llega cuando se confirma la cita.</p><table><caption>Horario</caption><tbody id="horario"></tbody></table>
+ <h3>Aleix Dura</h3><p>Fue el alumno elegido en <a href="https://www.instagram.com/reel/DZdPo_Ds4KW/">Proyecto Barbero</a>, el reto de 36 días de Sons of Barber Academy. También se ha formado en full fade con @gabibenitez2.</p></div></div></section>
+</main>
+<footer id="final"><div class="ancho"><nav aria-label="Redes"><a href="https://www.instagram.com/aleixdura/">Instagram</a><a href="https://www.tiktok.com/@aleix.duraaa">TikTok</a><a href="/privacidad">Privacidad</a><a href="/agenda">Agenda de Aleix</a></nav><img id="logofinal" src="logo-blanco.svg" alt="AD Barber" width="1330" height="800" loading="lazy"></div></footer>
+</body></html>
