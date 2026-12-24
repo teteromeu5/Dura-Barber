@@ -1,8 +1,11 @@
-// La web en Cloudflare: los archivos de public/ los sirve Cloudflare y /api/* llega aquí.
+// La web en Cloudflare: los archivos de public/ van dentro (ver incluir.js) y /api/* pasa a las reservas.
 // Las citas viven en un Durable Object con SQLite, incluido en el plan gratuito.
 import { DurableObject } from 'cloudflare:workers';
 import nucleoJs from './nucleo.js';
 import datos from './config.json';
+import paginas from './paginas.js';
+import archivos from './archivos.js';
+import { Buffer } from 'node:buffer';
 
 export class Barberia extends DurableObject {
   constructor(ctx, env) {
@@ -27,9 +30,18 @@ export class Barberia extends DurableObject {
     catch (e) { const f = this.web.fallo(e); return new Response(JSON.stringify({ error: f.error }), { status: f.codigo, headers: cab }); }
   }
 }
+const { PAG, TIPO, CABECERAS, cache } = paginas;
+function archivo(req, ruta) {
+  const f = Object.hasOwn(PAG, ruta) && PAG[ruta]; if (!f) return new Response('Página no encontrada', { status: 404, headers: { ...CABECERAS, 'Content-Type': 'text/plain; charset=utf-8' } });
+  if (req.method !== 'GET' && req.method !== 'HEAD') return new Response(null, { status: 405, headers: CABECERAS });
+  const [marca, b64] = archivos[f], headers = { ...CABECERAS, 'Content-Type': TIPO[f.split('.').pop()], 'Cache-Control': cache(f), ETag: `"${marca}"` };
+  if ((req.headers.get('if-none-match') || '').includes(marca)) return new Response(null, { status: 304, headers });
+  return new Response(req.method === 'HEAD' ? null : Buffer.from(b64, 'base64'), { headers });
+}
 export default {
   fetch(req, env) {
-    if (!new URL(req.url).pathname.startsWith('/api/')) return env.ASSETS.fetch(req);
+    const ruta = new URL(req.url).pathname;
+    if (!ruta.startsWith('/api/')) return archivo(req, ruta);
     return env.BARBERIA.get(env.BARBERIA.idFromName('citas'), { locationHint: 'weur' }).fetch(req);
   }
 };

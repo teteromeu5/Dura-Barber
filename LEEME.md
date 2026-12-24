@@ -14,19 +14,18 @@ Necesita Node 22.13 o posterior. No hay que instalar nada más.
 - `direccion`: si se rellena, solo la ve quien tiene la cita confirmada.
 - `modo_prueba`: ponlo en `true` para mostrar un aviso de versión de prueba.
 
-## Publicarla gratis en Cloudflare
-Las citas se guardan en Cloudflare, dentro de su plan gratuito (**Workers Free**). La cuenta la abre una persona adulta.
+## Está publicada en Cloudflare, en el plan gratuito
+- Web: https://reservas.aleixdura.workers.dev
+- Agenda: https://reservas.aleixdura.workers.dev/agenda
 
-1. Crea una cuenta en https://dash.cloudflare.com y quédate en el plan gratuito.
-2. Entra en **Workers & Pages**, crea una aplicación e importa este repositorio de GitHub.
-3. Como nombre pon `aleix-dura` (el mismo que en `wrangler.jsonc`). Deja lo demás como sale y despliega.
-4. En el proyecto, **Settings > Variables and Secrets**, añade estas tres y vuelve a desplegar si lo pide:
-   - `ADMIN_PASSWORD`, de tipo secreto: la contraseña de la agenda, larga y que no uséis en otro sitio (mínimo 10 caracteres).
-   - `RESPONSABLE_NOMBRE` y `RESPONSABLE_CORREO`: salen en la página de privacidad.
-5. La dirección acaba en `.workers.dev`. La agenda es la misma dirección con `/agenda` al final.
+En el proyecto `reservas`, **Settings > Variables and Secrets**, van tres variables:
+- `ADMIN_PASSWORD`, de tipo secreto: la contraseña de la agenda (mínimo 10 caracteres).
+- `RESPONSABLE_NOMBRE` y `RESPONSABLE_CORREO`: salen en la página de privacidad.
 
-Sin esas tres variables la web se ve, pero no admite reservas. Cada cambio que se sube a GitHub se publica solo.
+Sin las tres, la web se ve pero no admite reservas.
+Los cambios no se publican solos al subirlos a GitHub: hay que ejecutar `npx wrangler deploy` con acceso a la cuenta.
 
+- `incluir.js`: mete los archivos de `public/` en el programa al publicar. `paginas.js`: lista de lo que se puede abrir.
 - `worker.js`: arranque en Cloudflare. `nucleo.js`: reglas de las reservas. `server.js`: arranque en un ordenador.
 - Probar la versión de Cloudflare: `npm ci` y `npx wrangler dev`.
 
