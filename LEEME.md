@@ -1,4 +1,4 @@
-# Web de AD Barber con reservas
+# Web de Aleix Dura con reservas
 
 ## Probarla
 Necesita Node 22.13 o posterior. No hay que instalar nada más.

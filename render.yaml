@@ -1,7 +1,7 @@
 # Render lee este archivo y lo deja todo configurado (New > Blueprint).
 services:
   - type: web
-    name: ad-barber
+    name: aleix-dura
     runtime: node
     region: frankfurt
     plan: starter # el disco que guarda las citas necesita un plan de pago
