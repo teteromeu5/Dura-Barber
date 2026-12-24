@@ -6,7 +6,7 @@ const boton = (t, f, liso) => el('button', { className: 'boton' + (liso ? ' liso
 function mensaje(c) {
   const url = `${location.origin}/cita#${c.token}`, cuando = `${larga(c.fecha)} a las ${c.hora}`;
   const t = c.estado === 'confirmada' ? `Hola, ${c.nombre}. Tu cita con Aleix Dura está confirmada: ${c.servicio}, ${cuando}.${direccion ? ` Dirección: ${direccion}.` : ''} Si no puedes venir, cancela aquí: ${url}`
-    : c.estado === 'cancelada' ? `Hola, ${c.nombre}. Tu cita con Aleix Dura del ${cuando} está cancelada. Puedes reservar otra hora en ${location.origin}` : `Hola, ${c.nombre}. Te escribo por tu cita en AD Barber del ${cuando}.`;
+    : c.estado === 'cancelada' ? `Hola, ${c.nombre}. Tu cita con Aleix Dura del ${cuando} está cancelada. Puedes reservar otra hora en ${location.origin}` : `Hola, ${c.nombre}. Soy Aleix Dura. Te escribo por tu cita del ${cuando}.`;
   return `https://wa.me/${c.telefono.slice(1)}?text=${encodeURIComponent(t)}`;
 }
 function tarjeta(c) {

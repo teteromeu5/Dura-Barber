@@ -55,7 +55,7 @@ test('sin responsable no se recogen datos', async () => {
   s.closeAllConnections(); s.close(); assert.equal(r.status, 503); assert.equal(c.abierta, false); assert.equal(c.responsable, null); assert.equal(pag.status, 200);
 });
 
-test('detrás de Render cada visitante tiene su propio límite', async () => {
+test('detrás de Cloudflare cada visitante tiene su propio límite', async () => {
   const s = crear({ config, clave: 'clave-de-prueba', proxy: true, cabeceraIp: 'cf-connecting-ip', reloj: () => t0.hora }); await new Promise(r => s.listen(0, r)); const u = 'http://localhost:' + s.address().port;
   const entra = v => fetch(u + '/api/admin/entrar', { method: 'POST', headers: { 'content-type': 'application/json', 'x-forwarded-for': v + ', 10.0.0.1', 'cf-connecting-ip': v }, body: JSON.stringify({ clave: v === '9.9.9.9' ? 'clave-de-prueba' : 'mala-mala-mala' }) }).then(r => r.status);
   let ultimo; for (let i = 0; i < 25; i++) ultimo = await entra('8.8.8.8'); const otro = await entra('9.9.9.9'); s.closeAllConnections(); s.close(); assert.equal(ultimo, 429); assert.equal(otro, 200);

@@ -1,2 +1,5 @@
 datos/
 node_modules/
+.wrangler/
+.dev.vars*
+.env*
